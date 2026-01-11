@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Void Ledger Palette */
+
+  /* Base - The Void */
+  --bg-void: #030305;
+  --bg-surface: #0a0a0f;
+  --bg-surface-elevated: #111116;
+
+  /* Text */
+  --text-primary: #ededf2;
+  --text-secondary: #8b8b99;
+  --text-tertiary: #52525e;
+
+  /* Neon Accents */
+  --neon-lime: #ccff00;
+  /* Primary Action / Success */
+  --neon-rose: #ff0055;
+  /* Debt / Danger */
+  --neon-cyan: #00ffff;
+  /* Info / Highlight */
+  --neon-purple: #bd00ff;
+  /* Secondary */
+
+  /* Borders & Separation */
+  --border-dim: #1d1d26;
+  --border-highlight: #333340;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Layout */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  /* Technical look, less rounded */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+
+  /* Subtle Grid Texture */
+  background-image:
+    linear-gradient(var(--border-dim) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-dim) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top;
+}
+
+/* Typography Overrides */
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 3.5rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p,
+span,
+div {
+  /* Default to display font for UI text */
+  font-family: var(--font-display);
+}
+
+/* Numeric Data & Technical Details */
+.font-mono,
+.tabular-nums,
+input[type="number"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+}
+
+/* Base Elements */
+button {
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  font-size: 0.8rem;
+  transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+input,
+select,
+textarea {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  color: var(--text-primary);
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--neon-lime);
+  background-color: var(--bg-surface-elevated);
+  box-shadow: 0 0 15px -3px rgba(204, 255, 0, 0.2);
+}
+
+/* Layout Classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.card {
+  background-color: rgba(10, 10, 15, 0.8);
+  /* Glassy surface */
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--border-highlight);
+}
+
+/* Utilities */
+.text-success {
+  color: var(--neon-lime);
+  text-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+}
+
+.text-danger {
+  color: var(--neon-rose);
+  text-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+}
+
+.text-highlight {
+  color: var(--neon-cyan);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+.bg-accent-gradient {
+  background: linear-gradient(135deg, var(--neon-lime), rgba(204, 255, 0, 0.5));
+}
+
+.flex {
+  display: flex;
+}
+
+.grid {
+  display: grid;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-3 {
+  gap: 0.75rem;
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+
+.gap-6 {
+  gap: 1.5rem;
+}
+
+.gap-8 {
+  gap: 2rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.mb-8 {
+  margin-bottom: 2rem;
+}
+
+/* Toast Animations */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+/* Buttons & Components */
+.btn-primary {
+  background-color: var(--neon-lime);
+  color: var(--bg-void);
+  padding: 1rem 2rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary:hover {
+  background-color: #e6ff66;
+  /* Lighter lime */
+  box-shadow: 0 0 20px rgba(204, 255, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+
+.btn-ghost:hover {
+  border-color: var(--text-tertiary);
+  color: var(--text-primary);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.badge.success {
+  background: rgba(204, 255, 0, 0.1);
+  color: var(--neon-lime);
+  border: 1px solid rgba(204, 255, 0, 0.2);
+}
+
+.badge.danger {
+  background: rgba(255, 0, 85, 0.1);
+  color: var(--neon-rose);
+  border: 1px solid rgba(255, 0, 85, 0.2);
+}
+
+.badge.neutral {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-dim);
+}
+
+/* Animation Utils */
+@keyframes flicker {
+  0% {
+    opacity: 0.9;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.9;
+  }
+}
+
+.animate-flicker {
+  animation: flicker 2s infinite;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-fade-in {
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-highlight);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-lime);
+}
